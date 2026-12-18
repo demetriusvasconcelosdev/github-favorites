@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import * as domain from "../domain/favorites";
-import { useSaved } from "../infrastructure/useSaved";
+import { useSaved } from "./useSaved";
 import { request } from "../infrastructure/http";
+import { browserStorage } from "../infrastructure/browserStorage";
 export function App() {
   type User = {
     login: string;
@@ -10,7 +11,7 @@ export function App() {
     followers: number;
     public_repos: number;
   };
-  const [users, set] = useSaved<User[]>("ghfavorites", []),
+  const [users, set] = useSaved<User[]>(browserStorage, []),
     [error, show] = useState("");
 
   return (
